@@ -4,12 +4,12 @@ import { Badge } from "../components/atoms/Badge";
 import { Flag } from "../components/atoms/Flag";
 import { ErrorMessage } from "../components/molecules/ErrorMessage";
 import { LoadingMessage } from "../components/molecules/LoadingMessage";
-import { useCountries } from "../hooks/useCountries";
+import { useCountriesContext } from "../hooks/useCountriesContext";
 import { formatPopulation, getCapital } from "../utils/format";
 
 export default function CountryDetailPage(): JSX.Element {
   const { code } = useParams<{ code: string }>();
-  const { countries, isLoading, error, reload } = useCountries();
+  const { isLoading, error, reload, getCountryByCode } = useCountriesContext();
 
   if (isLoading) {
     return <LoadingMessage />;
@@ -19,9 +19,7 @@ export default function CountryDetailPage(): JSX.Element {
     return <ErrorMessage message={error} onRetry={reload} />;
   }
 
-  const country = countries.find(
-    (item) => item.codes.alpha_2.toLowerCase() === code?.toLowerCase(),
-  );
+  const country = getCountryByCode(code ?? "");
 
   if (!country) {
     return (
@@ -30,7 +28,7 @@ export default function CountryDetailPage(): JSX.Element {
           País no encontrado
         </h1>
         <p className="mb-6 text-ink-muted">No existe un país con el código «{code}».</p>
-        <Link to="/" className="font-bold text-primary underline">
+        <Link to="/" className="font-bold text-link underline">
           Volver al listado
         </Link>
       </section>
@@ -39,7 +37,7 @@ export default function CountryDetailPage(): JSX.Element {
 
   return (
     <article aria-labelledby="country-title">
-      <Link to="/" className="mb-6 inline-block font-bold text-primary underline">
+      <Link to="/" className="mb-6 inline-block font-bold text-link underline">
         ← Volver al listado
       </Link>
 

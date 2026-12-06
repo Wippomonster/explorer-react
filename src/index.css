@@ -2,7 +2,8 @@
 
 @theme {
   --color-primary: #345995;
-  --color-secondary: #348a95;
+  --color-link: #345995;
+  --color-secondary: #2b7782;
   --color-accent: #f79256;
   --color-bg: #f7fafc;
   --color-surface: #ffffff;
@@ -27,7 +28,8 @@
 /* Modo oscuro */
 :root.dark {
   color-scheme: dark;
-  --color-primary: #4a74c0;
+  --color-primary: #3b64b0;
+  --color-link: #8fb0ec;
   --color-bg: #0f172a;
   --color-surface: #1e293b;
   --color-ink: #f1f5f9;

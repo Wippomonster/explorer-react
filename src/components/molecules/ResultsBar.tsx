@@ -16,7 +16,7 @@ export function ResultsBar({ count, total, onClear }: ResultsBarProps): JSX.Elem
       <button
         type="button"
         onClick={onClear}
-        className="rounded-md border-2 border-primary px-4 py-2 font-bold text-primary transition-colors hover:bg-primary hover:text-ink-inverse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="rounded-md border-2 border-link px-4 py-2 font-bold text-link transition-colors hover:bg-primary hover:text-ink-inverse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         Limpiar filtros
       </button>

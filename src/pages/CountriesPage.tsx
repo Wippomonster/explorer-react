@@ -5,12 +5,12 @@ import { LoadingMessage } from "../components/molecules/LoadingMessage";
 import { ResultsBar } from "../components/molecules/ResultsBar";
 import { CountryGrid } from "../components/organisms/CountryGrid";
 import { Header } from "../components/organisms/Header";
-import { useCountries } from "../hooks/useCountries";
+import { useCountriesContext } from "../hooks/useCountriesContext";
 import { useCountryFilters } from "../hooks/useCountryFilters";
 
 export default function CountriesPage(): JSX.Element {
   const navigate = useNavigate();
-  const { countries, isLoading, error, reload } = useCountries();
+  const { countries, isLoading, error, reload } = useCountriesContext();
   const { query, region, filteredCountries, setQuery, setRegion, clearFilters } =
     useCountryFilters(countries);
 
@@ -30,7 +30,7 @@ export default function CountriesPage(): JSX.Element {
         <p>Busca un país o filtra por región para consultar su información.</p>
       </Header>
 
-      <section id="paises" aria-labelledby="countries-title">
+      <section id="paises" aria-labelledby="countries-title" className="min-h-[80vh]">
         <h2 id="countries-title" className="mb-4 text-heading-section font-bold">
           Países disponibles
         </h2>
