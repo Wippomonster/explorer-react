@@ -15,7 +15,7 @@ export function Flag({ src, alt, className = "" }: FlagProps): JSX.Element {
       <div
         role="img"
         aria-label={alt}
-        className={`flex aspect-3/2 w-full items-center justify-center bg-ink-muted p-4 text-center font-bold text-ink-inverse ${className}`}
+        className={`flex aspect-3/2 w-full items-center justify-center bg-slate-600 p-4 text-center font-bold text-ink-inverse ${className}`}
       >
         Bandera no disponible
       </div>
